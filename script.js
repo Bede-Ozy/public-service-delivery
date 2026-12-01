@@ -307,6 +307,8 @@ const decks = {
 };
 
 const app = document.querySelector("#app");
+const canvasViewport = document.querySelector("#canvas-viewport");
+const slideShell = document.querySelector("#slide-shell");
 const slidesElement = document.querySelector("#slides");
 const topicStrip = document.querySelector("#topic-strip");
 const countElement = document.querySelector("#slide-count");
@@ -318,6 +320,23 @@ const announce = document.querySelector("#announcer");
 const printDeck = new URLSearchParams(location.search).get("print");
 let activeDeck = decks[printDeck] ? printDeck : "communication";
 let activeIndex = 0;
+
+function updateCanvasScale() {
+  if (window.matchMedia("(max-width: 700px)").matches) {
+    slideShell.style.transform = "none";
+    return;
+  }
+  const availableWidth = Math.max(0, canvasViewport.clientWidth - 24);
+  const availableHeight = Math.max(0, canvasViewport.clientHeight - 24);
+  const fitScale = Math.min(availableWidth / 1280, availableHeight / 720);
+  slideShell.style.transform = `scale(${fitScale})`;
+}
+
+if ("ResizeObserver" in window) {
+  new ResizeObserver(updateCanvasScale).observe(canvasViewport);
+} else {
+  window.addEventListener("resize", updateCanvasScale);
+}
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -450,6 +469,7 @@ document.addEventListener("fullscreenchange", () => {
   const active = document.fullscreenElement === document.querySelector("#stage");
   button.textContent = active ? "×" : "⛶";
   button.setAttribute("aria-label", active ? "Exit fullscreen" : "Enter fullscreen");
+  requestAnimationFrame(() => requestAnimationFrame(updateCanvasScale));
 });
 document.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey || printDeck === activeDeck) return;
@@ -477,4 +497,5 @@ if (printDeck === activeDeck) {
   renderDeck();
 } else {
   renderDeck();
+  updateCanvasScale();
 }
