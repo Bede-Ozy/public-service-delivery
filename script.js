@@ -21,11 +21,6 @@ const decks = {
         note: "Give a brief preview of the session sections. Point out that participants will practise communication situations rather than only hear about them. Keep this overview to one minute."
       },
       {
-        type: "slideOutline", section: "CONTENTS OPTION · SLIDE-BY-SLIDE", duration: "1 MIN", title: "Every topic, one clear view",
-        intro: "A detailed outline using the same topic labels as the slide navigation.",
-        note: "This is an alternate contents-slide design for the presenter to compare with the grouped route. Briefly show that it lists the session topics in presentation order."
-      },
-      {
         type: "cards", section: "COMMUNICATION BASICS", duration: "2 MIN", title: "Communication is a two-way process.",
         intro: "A sender shares a message through a channel; the receiver interprets it, and feedback checks what was understood.",
         cards: [
@@ -110,7 +105,7 @@ const decks = {
         note: "Set a respectful boundary: this is fictional; do not identify a real service user or disclose personal information. Allow 1 minute to form triads, 4 minutes for two 2-minute scenes (swap service user and officer), 2 minutes for observer feedback and 2 minutes for the group debrief. Keep feedback about helpful words and next steps, not performance."
       },
       {
-        type: "cards", section: "WRITE FOR ACTION", duration: "4 MIN", title: "Plain language is precise—not simplistic.",
+        type: "cards", section: "WRITE FOR ACTION", duration: "5 MIN", title: "Plain language is precise—not simplistic.",
         intro: "A reader should not have to decode office shorthand to act correctly.",
         cards: [
           { label: "01 · LEAD", title: "Put the action first", text: "Open with the request or answer. Avoid a long preamble." },
@@ -202,11 +197,6 @@ const decks = {
           { title: "Agree & commit", text: "Choose a team habit and one personal next step." }
         ],
         note: "Preview the session in one minute. Emphasise that the practice uses fictional scenarios and actual role authority must always follow agency rules."
-      },
-      {
-        type: "slideOutline", section: "CONTENTS OPTION · SLIDE-BY-SLIDE", duration: "1 MIN", title: "Every topic, one clear view",
-        intro: "A detailed outline using the same topic labels as the slide navigation.",
-        note: "This is an alternate contents-slide design for the presenter to compare with the grouped route. Briefly show that it lists the session topics in presentation order."
       },
       {
         type: "cards", section: "THE SERVICE CHAIN", duration: "3 MIN", title: "A service can stall at every handoff.",
@@ -323,7 +313,7 @@ const decks = {
         note: "Use groups of three or four and a fictional case. Allow 1 minute to assign roles, 4 minutes for the huddle, 2 minutes to write the owner/action/due-point/record list and 2 minutes to read it back and debrief. Do not assume an absent colleague's authority has transferred; confirm the formal arrangement."
       },
       {
-        type: "cards", section: "A TEAM AGREEMENT", duration: "3 MIN", title: "Leave the room with a small operating agreement.",
+        type: "cards", section: "A TEAM AGREEMENT", duration: "4 MIN", title: "Leave the room with a small operating agreement.",
         intro: "Teams can reduce repeat delays by agreeing a few simple habits.",
         cards: [
           { label: "01", title: "Every task has an owner", text: "If work is reassigned, the new owner acknowledges the handover." },
@@ -424,14 +414,6 @@ function renderBody(slide) {
         <h2>${escapeHtml(item.title)}</h2>
         <p>${escapeHtml(item.text)}</p>
       </article>`).join("")}</div>`;
-  }
-  if (slide.type === "slideOutline") {
-    const topics = decks[activeDeck].slides.filter(item =>
-      item.type !== "cover" && item.type !== "agenda" && item.type !== "slideOutline"
-    );
-    return `<ol class="slide-outline" aria-label="Presentation contents">${topics.map((item, index) => `
-      <li><span>${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(slideNavigationLabel(item))}</strong></li>
-    `).join("")}</ol>`;
   }
   if (slide.type === "flow") {
     return `<div class="flow">${slide.steps.map(step => `<article class="flow-item"><span>${escapeHtml(step.label)}</span><h2>${escapeHtml(step.title)}</h2><p>${escapeHtml(step.text)}</p></article>`).join("")}</div><p class="takeaway">${escapeHtml(slide.takeaway)}</p>`;
