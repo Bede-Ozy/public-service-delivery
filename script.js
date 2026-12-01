@@ -140,8 +140,8 @@ const decks = {
         note: "Invite one or two voices; do not pressure anyone to speak. Repeat a few concrete commitments back to the group. Make the final link: communication can protect both dignity and continuity of service."
       },
       {
-        type: "closing", section: "CLOSE · 1:10–2:10 PM", duration: "1 MIN", title: "Make the next step clear.",
-        intro: "Listen with care. Write for action. Confirm who does what—and when.",
+        type: "closing", section: "CLOSE · 1:10–2:10 PM", duration: "1 MIN", title: "Thank you.",
+        quote: "The quality of a public service is often felt in the clarity of its next step.",
         sources: [
           { label: "OHCSF · Public Service Rules (official publication)", url: "https://ohcsf.gov.ng/publication/public-service-rules/" },
           { label: "OHCSF · Office of the Head of the Civil Service of the Federation", url: "https://ohcsf.gov.ng/" },
@@ -293,8 +293,8 @@ const decks = {
         note: "Invite one or two brief reflections. Reinforce the central lesson: shared service does not mean blurred responsibility. Thank the group for practising with care and for respecting the boundaries of real cases."
       },
       {
-        type: "closing", section: "CLOSE · 2:10–3:10 PM", duration: "1 MIN", title: "Clear roles. Clean handovers. Better service.",
-        intro: "Own your action. Respect authority. Help the next person succeed.",
+        type: "closing", section: "CLOSE · 2:10–3:10 PM", duration: "1 MIN", title: "Thank you.",
+        quote: "When responsibility is clear, service keeps moving—and public trust moves with it.",
         sources: [
           { label: "OHCSF · Public Service Rules (official publication)", url: "https://ohcsf.gov.ng/publication/public-service-rules/" },
           { label: "OHCSF · Office of the Head of the Civil Service of the Federation", url: "https://ohcsf.gov.ng/" },
@@ -383,7 +383,13 @@ function renderBody(slide) {
     return `<div class="reflection"><h2 class="reflection-question">${escapeHtml(slide.question)}</h2><div class="reflection-invite">${escapeHtml(slide.invite)}</div></div>`;
   }
   if (slide.type === "closing") {
-    return `<div class="closing"><div><h2>${escapeHtml(slide.title)}</h2><p>${escapeHtml(slide.intro)}</p><div class="sources"><strong>FURTHER READING</strong>${slide.sources.map(source => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>`).join("")}</div></div><img src="images/shamzbridge-logo.png" alt="Shamzbridge Consult logo"></div>`;
+    return `<div class="thank-you">
+      <p class="thank-you-kicker">WITH THANKS</p>
+      <h1>${escapeHtml(slide.title)}</h1>
+      <blockquote>“${escapeHtml(slide.quote)}”</blockquote>
+      <div class="presenter-signoff"><strong>Mr. Shamsudeen Aderoju</strong><span>Founder, Shamzbridge Consult</span></div>
+      <div class="closing-sources"><strong>FURTHER READING</strong><div class="sources">${slide.sources.map(source => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>`).join("")}</div></div>
+    </div>`;
   }
   return "";
 }
@@ -391,10 +397,10 @@ function renderBody(slide) {
 function renderSlide(slide, index, total) {
   const isCover = slide.type === "cover";
   const heading = isCover || slide.type === "closing" ? "" : `<div class="slide-heading"><h1>${escapeHtml(slide.title)}</h1>${slide.intro ? `<p>${escapeHtml(slide.intro)}</p>` : ""}</div>`;
-  return `<article class="slide ${activeDeck} ${slide.type === "cover" ? "cover-slide" : ""}" aria-label="Slide ${index + 1} of ${total}">
+  return `<article class="slide ${activeDeck} ${slide.type === "cover" ? "cover-slide" : ""} ${slide.type === "closing" ? "closing-slide" : ""}" aria-label="Slide ${index + 1} of ${total}">
     <header class="slide-header"><p class="eyebrow">${escapeHtml(slide.section)}</p><span class="timing">${escapeHtml(slide.duration)}</span></header>
     <main class="slide-main">${heading}${renderBody(slide)}</main>
-    <footer class="slide-footer"><span>PUBLIC SERVICE DELIVERY · MR. SHAMSUDEEN ADEROJU</span><span>${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}</span></footer>
+    <footer class="slide-footer"><span>${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}</span></footer>
   </article>`;
 }
 
