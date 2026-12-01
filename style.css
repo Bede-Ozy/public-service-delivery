@@ -64,6 +64,17 @@ a { color: inherit; }
 .slide-footer { justify-content: flex-end; color: #737691; font-size: .75rem; font-weight: 800; letter-spacing: .1em; }
 .responsibility .slide-footer { color: #71818b; }
 .content-grid { display: grid; flex: 1 1 auto; grid-auto-rows: minmax(190px, 1fr); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.agenda-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.agenda-item { display: flex; min-height: 220px; flex-direction: column; justify-content: center; gap: 16px; padding: 22px; background: #fff; border: 1px solid #e1dbea; border-top: 4px solid var(--accent); border-radius: 13px; box-shadow: 0 9px 22px rgba(41, 34, 65, .07); }
+.agenda-item:nth-child(3n + 2) { border-top-color: var(--secondary); }
+.agenda-item:nth-child(3n + 3) { border-top-color: var(--gold); }
+.agenda-item > span { color: var(--accent); font-size: 1rem; font-weight: 800; letter-spacing: .12em; }
+.agenda-item h2 { margin: 0; color: var(--ink); font-family: Manrope, sans-serif; font-size: 1.5rem; line-height: 1.15; }
+.agenda-item p { margin: 0; color: #5d687c; font-size: 1.08rem; line-height: 1.45; }
+.responsibility .agenda-item { color: #14283a; background: #fffdf6; border-color: #d7d2c4; box-shadow: 0 9px 22px rgba(41, 52, 59, .06); }
+.responsibility .agenda-item > span { color: #167f78; }
+.responsibility .agenda-item h2 { color: #14283a; }
+.responsibility .agenda-item p { color: #536779; }
 .content-card { display: flex; min-height: 190px; flex-direction: column; justify-content: center; gap: 14px; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--card-accent, var(--secondary)); border-radius: 13px; }
 .content-card:nth-child(3n + 2) { --card-accent: var(--accent); }
 .content-card:nth-child(3n + 3) { --card-accent: var(--gold); }
@@ -240,6 +251,10 @@ a { color: inherit; }
   .slide-heading p { font-size: .98rem; }
   .slide-footer { font-size: .52rem; line-height: 1.4; }
   .content-grid { grid-template-columns: 1fr; gap: 9px; }
+  .agenda-grid { grid-template-columns: 1fr; gap: 9px; }
+  .agenda-item { min-height: 0; gap: 8px; padding: 15px; }
+  .agenda-item h2 { font-size: 1.2rem; }
+  .agenda-item p { font-size: .94rem; }
   .content-card { min-height: 0; padding: 15px; }
   .content-card h2 { margin: 8px 0 5px; font-size: 1.2rem; }
   .content-card p { font-size: .94rem; }

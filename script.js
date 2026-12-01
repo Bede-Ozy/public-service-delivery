@@ -9,6 +9,18 @@ const decks = {
         note: "Welcome participants. Set a practical tone: this is a working session, not a lecture. Ask for a quick show of hands: who has had to clarify a confusing work message this month? Promise that we will practise usable techniques. One minute."
       },
       {
+        type: "agenda", section: "TODAY’S ROUTE", duration: "1 MIN", title: "Our route for this hour",
+        intro: "A practical session: understand the message, practise the skills, and leave with one next step.",
+        items: [
+          { title: "Start together", text: "Why communication matters in public service." },
+          { title: "Make it clear", text: "A shared loop, plain language and the right channel." },
+          { title: "Listen & respond", text: "Handle questions and difficult conversations with care." },
+          { title: "Practise", text: "Role-play listening, clarification and a handover." },
+          { title: "Commit", text: "Choose one action to use in your next conversation." }
+        ],
+        note: "Give a brief preview of the session sections. Point out that participants will practise communication situations rather than only hear about them. Keep this overview to one minute."
+      },
+      {
         type: "cards", section: "COMMUNICATION BASICS", duration: "2 MIN", title: "Communication is a two-way process.",
         intro: "A sender shares a message through a channel; the receiver interprets it, and feedback checks what was understood.",
         cards: [
@@ -28,7 +40,7 @@ const decks = {
         note: "Read the sample message and ask what makes it reassuring. Then give participants 20 seconds to think, 60 seconds to share in pairs and 30 seconds to hear one observation. Adapt dates and channels to approved service standards; do not promise an outcome. Avoid names or confidential case details."
       },
       {
-        type: "cards", section: "THE SERVICE CONNECTION", duration: "3 MIN", title: "Communication is part of the service—not decoration.",
+        type: "cards", section: "THE SERVICE CONNECTION", duration: "2 MIN", title: "Communication is part of the service—not decoration.",
         intro: "A useful message helps the next person take the right next step, with less delay and less avoidable rework.",
         cards: [
           { label: "01 · CITIZEN", title: "Know what to do", text: "A person understands the requirement, status, next step and where to get help." },
@@ -175,7 +187,19 @@ const decks = {
         note: "Welcome participants back. Frame this as a separate session that builds on communication but has its own focus: who owns each action, how colleagues coordinate and how work moves safely. Ask the room to think of one task that gets delayed when ownership is unclear."
       },
       {
-        type: "cards", section: "THE SERVICE CHAIN", duration: "4 MIN", title: "A service can stall at every handoff.",
+        type: "agenda", section: "TODAY’S ROUTE", duration: "1 MIN", title: "Our route for this hour",
+        intro: "We’ll map how work moves, clarify ownership, practise a handover and agree a team habit.",
+        items: [
+          { title: "Map the service", text: "See where requests, actions and handoffs can stall." },
+          { title: "Clarify ownership", text: "Separate the task owner, contributors and authority." },
+          { title: "Work responsibly", text: "Accountability, delegation and safe escalation." },
+          { title: "Practise together", text: "Role-play an unowned file and a service huddle." },
+          { title: "Agree & commit", text: "Choose a team habit and one personal next step." }
+        ],
+        note: "Preview the session in one minute. Emphasise that the practice uses fictional scenarios and actual role authority must always follow agency rules."
+      },
+      {
+        type: "cards", section: "THE SERVICE CHAIN", duration: "3 MIN", title: "A service can stall at every handoff.",
         intro: "The citizen sees one service. Inside the organisation, several roles may contribute to it.",
         cards: [
           { label: "REQUEST", title: "Understand the need", text: "Capture what has been requested and what a complete response requires." },
@@ -378,6 +402,14 @@ function renderBody(slide) {
   }
   if (slide.type === "cards") {
     return `${renderCards(slide.cards)}${slide.takeaway ? `<p class="takeaway">${escapeHtml(slide.takeaway)}</p>` : ""}`;
+  }
+  if (slide.type === "agenda") {
+    return `<div class="agenda-grid">${slide.items.map((item, index) => `
+      <article class="agenda-item">
+        <span>${String(index + 1).padStart(2, "0")}</span>
+        <h2>${escapeHtml(item.title)}</h2>
+        <p>${escapeHtml(item.text)}</p>
+      </article>`).join("")}</div>`;
   }
   if (slide.type === "flow") {
     return `<div class="flow">${slide.steps.map(step => `<article class="flow-item"><span>${escapeHtml(step.label)}</span><h2>${escapeHtml(step.title)}</h2><p>${escapeHtml(step.text)}</p></article>`).join("")}</div><p class="takeaway">${escapeHtml(slide.takeaway)}</p>`;
