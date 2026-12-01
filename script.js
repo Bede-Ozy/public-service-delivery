@@ -9,7 +9,25 @@ const decks = {
         note: "Welcome participants. Set a practical tone: this is a working session, not a lecture. Ask for a quick show of hands: who has had to clarify a confusing work message this month? Promise that we will practise usable techniques. One minute."
       },
       {
-        type: "cards", section: "THE SERVICE CONNECTION", duration: "4 MIN", title: "Communication is part of the service—not decoration.",
+        type: "reflection", section: "SOFT START · PAIR SHARE", duration: "2 MIN", title: "Let’s start with a message that worked.",
+        question: "Think of a message that helped you act with confidence. What made it clear?",
+        invite: "Take 20 seconds to think. Share your example with a neighbour; we’ll hear one brief observation from the room.",
+        note: "Keep this light and positive. Give participants 20 seconds to think, 60 seconds to share in pairs and 30 seconds to hear one observation. Ask them to avoid names or confidential case details."
+      },
+      {
+        type: "cards", section: "COMMUNICATION BASICS", duration: "2 MIN", title: "Communication is a two-way process.",
+        intro: "A sender shares a message through a channel; the receiver interprets it, and feedback checks what was understood.",
+        cards: [
+          { label: "01 · SENDER", title: "Be clear about purpose", text: "Know what the other person needs to understand or do." },
+          { label: "02 · MESSAGE", title: "Choose useful words", text: "Make the information accurate, relevant and easy to follow." },
+          { label: "03 · RECEIVER", title: "Consider their context", text: "People interpret messages through what they know and need." },
+          { label: "04 · FEEDBACK", title: "Check understanding", text: "Invite a question or summary; agree the next step." }
+        ],
+        takeaway: "Effective communication creates shared understanding so the right next action can follow.",
+        note: "In two minutes, explain the sender-message-receiver-feedback loop. Ask participants which part most often gets skipped in busy offices. Emphasise that effective communication is measured by shared understanding, not simply by sending a message."
+      },
+      {
+        type: "cards", section: "THE SERVICE CONNECTION", duration: "3 MIN", title: "Communication is part of the service—not decoration.",
         intro: "A useful message helps the next person take the right next step, with less delay and less avoidable rework.",
         cards: [
           { label: "01 · CITIZEN", title: "Know what to do", text: "A person understands the requirement, status, next step and where to get help." },
@@ -20,7 +38,7 @@ const decks = {
         note: "Invite one brief example of a message that caused rework or a missed step—without naming a colleague or disclosing a live case. Link it to the OHCSF's published emphasis on responsive, citizen-centred service. Distinguish the service principle from any agency-specific procedure."
       },
       {
-        type: "flow", section: "A SHARED COMMUNICATION LOOP", duration: "5 MIN", title: "A message is complete when understanding is checked.",
+        type: "flow", section: "A SHARED COMMUNICATION LOOP", duration: "4 MIN", title: "A message is complete when understanding is checked.",
         intro: "Use this four-part loop for requests, updates, handovers and public-facing explanations.",
         steps: [
           { label: "01 · PURPOSE", title: "Why now?", text: "State the outcome or decision needed." },
@@ -32,7 +50,7 @@ const decks = {
         note: "Walk the group through a familiar example such as a request for a missing document. Ask where the loop commonly breaks. Emphasise respectful confirmation rather than testing or embarrassing someone. Allow one or two contributions."
       },
       {
-        type: "cards", section: "MAKE THE MESSAGE LAND", duration: "5 MIN", title: "A strong public-service message answers four questions.",
+        type: "cards", section: "MAKE THE MESSAGE LAND", duration: "4 MIN", title: "A strong public-service message answers four questions.",
         intro: "Front-load the information people need. Put background after the action—not before it.",
         cards: [
           { label: "WHAT", title: "What is needed?", text: "Name the action, decision or information in a direct sentence." },
@@ -44,7 +62,7 @@ const decks = {
         note: "Model the difference: 'Please deal with this urgently' versus 'Please confirm by 2 pm whether the file is complete; if a required item is missing, tell me which item and the approved next step.' Adapt dates and commitments to your office's authority and service standards."
       },
       {
-        type: "flow", section: "LISTEN BEFORE YOU REPLY", duration: "5 MIN", title: "Listening is an active service skill.",
+        type: "flow", section: "LISTEN BEFORE YOU REPLY", duration: "4 MIN", title: "Listening is an active service skill.",
         intro: "Try a short HEAR routine when someone is frustrated, unclear or giving you a complex request.",
         steps: [
           { label: "H · HOLD", title: "Pause", text: "Give attention; avoid composing your rebuttal." },
@@ -142,11 +160,6 @@ const decks = {
       {
         type: "closing", section: "CLOSE · 1:10–2:10 PM", duration: "1 MIN", title: "Thank you.",
         quote: "The quality of a public service is often felt in the clarity of its next step.",
-        sources: [
-          { label: "OHCSF · Public Service Rules (official publication)", url: "https://ohcsf.gov.ng/publication/public-service-rules/" },
-          { label: "OHCSF · Office of the Head of the Civil Service of the Federation", url: "https://ohcsf.gov.ng/" },
-          { label: "GOV.UK · Writing for GOV.UK standards (plain-language practice)", url: "https://www.gov.uk/guidance/content-design/writing-for-gov-uk" }
-        ],
         note: "Thank participants and close on time. The Public Service Rules and local agency guidance remain authoritative for conduct, official communication and records. Plain-language examples here are practical facilitation tools, not replacements for approved forms or procedures."
       }
     ]
@@ -295,11 +308,6 @@ const decks = {
       {
         type: "closing", section: "CLOSE · 2:10–3:10 PM", duration: "1 MIN", title: "Thank you.",
         quote: "When responsibility is clear, service keeps moving—and public trust moves with it.",
-        sources: [
-          { label: "OHCSF · Public Service Rules (official publication)", url: "https://ohcsf.gov.ng/publication/public-service-rules/" },
-          { label: "OHCSF · Office of the Head of the Civil Service of the Federation", url: "https://ohcsf.gov.ng/" },
-          { label: "OECD · Recommendation on Public Service Leadership and Capability", url: "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0445" }
-        ],
         note: "Thank participants and close at 3:10 pm. Refer any questions about actual delegations, conduct or case handling to the applicable Public Service Rules, agency procedures and authorised supervisors. The OECD source is a comparative framework, not Nigerian law."
       }
     ]
@@ -317,6 +325,7 @@ const notesPanel = document.querySelector("#speaker-notes");
 const notesText = document.querySelector("#notes-text");
 const downloadLink = document.querySelector("#download-pdf");
 const announce = document.querySelector("#announcer");
+const mobileSlidesToggle = document.querySelector("#mobile-slides-toggle");
 const printDeck = new URLSearchParams(location.search).get("print");
 let activeDeck = decks[printDeck] ? printDeck : "communication";
 let activeIndex = 0;
@@ -326,6 +335,7 @@ function updateCanvasScale() {
     slideShell.style.transform = "none";
     return;
   }
+  closeMobileSlideMenu();
   const availableWidth = Math.max(0, canvasViewport.clientWidth - 24);
   const availableHeight = Math.max(0, canvasViewport.clientHeight - 24);
   const fitScale = Math.min(availableWidth / 1280, availableHeight / 720);
@@ -360,6 +370,7 @@ function renderBody(slide) {
         <h1>${escapeHtml(slide.title)}</h1>
         <p class="cover-presenter"><strong>Mr. Shamsudeen Aderoju</strong><br>Founder, Shamzbridge Consult</p>
         <p class="cover-event">${activeDeck === "communication" ? "1:10–2:10 pm" : "2:10–3:10 pm"}</p>
+        <p class="cover-date">Tuesday, 1 December 2026</p>
       </div>
       <div class="cover-art" aria-hidden="true"><span>LISTEN</span><strong>${activeDeck === "communication" ? "CLARITY" : "OWNERSHIP"}</strong><span>${activeDeck === "communication" ? "RESPOND" : "HAND OVER"}</span></div>
     </div>`;
@@ -388,10 +399,15 @@ function renderBody(slide) {
       <h1>${escapeHtml(slide.title)}</h1>
       <blockquote>“${escapeHtml(slide.quote)}”</blockquote>
       <div class="presenter-signoff"><strong>Mr. Shamsudeen Aderoju</strong><span>Founder, Shamzbridge Consult</span></div>
-      <div class="closing-sources"><strong>FURTHER READING</strong><div class="sources">${slide.sources.map(source => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>`).join("")}</div></div>
     </div>`;
   }
   return "";
+}
+
+function closeMobileSlideMenu() {
+  topicStrip.classList.remove("is-open");
+  mobileSlidesToggle.setAttribute("aria-expanded", "false");
+  mobileSlidesToggle.setAttribute("aria-label", "Show slide list");
 }
 
 function renderSlide(slide, index, total) {
@@ -405,6 +421,7 @@ function renderSlide(slide, index, total) {
 }
 
 function renderDeck() {
+  closeMobileSlideMenu();
   const deck = decks[activeDeck];
   app.dataset.deck = activeDeck;
   document.title = `${deck.shortName} | Public Service Delivery`;
@@ -417,7 +434,11 @@ function renderDeck() {
   topicStrip.innerHTML = deck.slides.map((slide, index) =>
     `<button class="topic-chip" type="button" data-index="${index}" aria-label="Go to slide ${index + 1}: ${escapeHtml(slide.section)}">${escapeHtml(slide.section.replace(/^\d+\s*·\s*/, ""))}</button>`
   ).join("");
-  topicStrip.querySelectorAll(".topic-chip").forEach(button => button.addEventListener("click", () => showSlide(Number(button.dataset.index))));
+  topicStrip.querySelectorAll(".topic-chip").forEach(button => button.addEventListener("click", () => {
+    showSlide(Number(button.dataset.index));
+    closeMobileSlideMenu();
+    if (window.matchMedia("(max-width: 700px)").matches) mobileSlidesToggle.focus();
+  }));
 
   if (printDeck === activeDeck) {
     slidesElement.innerHTML = deck.slides.map((slide, index) => renderSlide(slide, index, deck.slides.length)).join("");
@@ -447,10 +468,17 @@ function showSlide(index) {
 }
 
 document.querySelectorAll(".presentation-tab").forEach(button => button.addEventListener("click", () => {
+  closeMobileSlideMenu();
   activeDeck = button.dataset.deck;
   activeIndex = 0;
   renderDeck();
 }));
+mobileSlidesToggle.addEventListener("click", () => {
+  const expanded = mobileSlidesToggle.getAttribute("aria-expanded") !== "true";
+  topicStrip.classList.toggle("is-open", expanded);
+  mobileSlidesToggle.setAttribute("aria-expanded", String(expanded));
+  mobileSlidesToggle.setAttribute("aria-label", expanded ? "Hide slide list" : "Show slide list");
+});
 document.querySelector("#previous").addEventListener("click", () => showSlide(activeIndex - 1));
 document.querySelector("#next").addEventListener("click", () => showSlide(activeIndex + 1));
 document.querySelector("#notes-toggle").addEventListener("click", () => {
@@ -479,7 +507,10 @@ document.addEventListener("fullscreenchange", () => {
 });
 document.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey || printDeck === activeDeck) return;
-  if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") {
+  if (event.key === "Escape" && topicStrip.classList.contains("is-open")) {
+    closeMobileSlideMenu();
+    mobileSlidesToggle.focus();
+  } else if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") {
     event.preventDefault();
     showSlide(activeIndex + 1);
   } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
