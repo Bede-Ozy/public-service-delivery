@@ -124,9 +124,15 @@ a { color: inherit; }
 .reflection { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; align-items: center; }
 .reflection-question { margin: 0; color: var(--accent); font-family: Manrope, sans-serif; font-size: 4rem; font-weight: 800; line-height: 1.08; letter-spacing: -.06em; }
 .responsibility .reflection-question { color: #176f6d; }
+.reflection-panel { display: flex; flex-direction: column; gap: 12px; }
 .reflection-invite { padding: 28px; color: #d7d8e6; background: #1b2040; border: 1px solid #353a5a; border-radius: 12px; font-size: 1.25rem; line-height: 1.55; }
 .communication .reflection-invite { color: #445268; background: #f5f2f9; border-color: #ded8e8; }
 .responsibility .reflection-invite { color: #344c5c; background: #fffdf6; border-color: #d7d2c4; }
+.reflection-example { padding: 18px 22px; color: #30455b; background: #eef6f2; border-left: 4px solid #167c6c; border-radius: 0 10px 10px 0; }
+.reflection-example strong { color: #176f65; font-size: .78rem; letter-spacing: .12em; }
+.reflection-example p { margin: 8px 0 0; font-size: 1.05rem; line-height: 1.45; }
+.responsibility .reflection-example { color: #344c5c; background: #f3f5f2; border-left-color: #218d84; }
+.responsibility .reflection-example strong { color: #167f78; }
 .closing { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
 .closing p { color: var(--muted); font-size: 1.1rem; line-height: 1.5; }
 .responsibility .closing p { color: #536779; }

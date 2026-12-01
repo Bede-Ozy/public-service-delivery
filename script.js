@@ -9,12 +9,6 @@ const decks = {
         note: "Welcome participants. Set a practical tone: this is a working session, not a lecture. Ask for a quick show of hands: who has had to clarify a confusing work message this month? Promise that we will practise usable techniques. One minute."
       },
       {
-        type: "reflection", section: "SOFT START · PAIR SHARE", duration: "2 MIN", title: "Let’s start with a message that worked.",
-        question: "Think of a message that helped you act with confidence. What made it clear?",
-        invite: "Take 20 seconds to think. Share your example with a neighbour; we’ll hear one brief observation from the room.",
-        note: "Keep this light and positive. Give participants 20 seconds to think, 60 seconds to share in pairs and 30 seconds to hear one observation. Ask them to avoid names or confidential case details."
-      },
-      {
         type: "cards", section: "COMMUNICATION BASICS", duration: "2 MIN", title: "Communication is a two-way process.",
         intro: "A sender shares a message through a channel; the receiver interprets it, and feedback checks what was understood.",
         cards: [
@@ -25,6 +19,13 @@ const decks = {
         ],
         takeaway: "Effective communication creates shared understanding so the right next action can follow.",
         note: "In two minutes, explain the sender-message-receiver-feedback loop. Ask participants which part most often gets skipped in busy offices. Emphasise that effective communication is measured by shared understanding, not simply by sending a message."
+      },
+      {
+        type: "reflection", section: "SOFT START · PAIR SHARE", duration: "2 MIN", title: "Let’s start with a message that worked.",
+        question: "Think of a message that helped you act with confidence. What made it clear?",
+        invite: "Take 20 seconds to think. Share your example with a neighbour; we’ll hear one brief observation from the room.",
+        example: "Your draft report is a solid start. Please verify the figures and share the revised copy by [agreed time]. I’m available to clarify the format, and I’ll confirm the next step after review.",
+        note: "Read the sample message and ask what makes it reassuring. Then give participants 20 seconds to think, 60 seconds to share in pairs and 30 seconds to hear one observation. Adapt dates and channels to approved service standards; do not promise an outcome. Avoid names or confidential case details."
       },
       {
         type: "cards", section: "THE SERVICE CONNECTION", duration: "3 MIN", title: "Communication is part of the service—not decoration.",
@@ -391,7 +392,10 @@ function renderBody(slide) {
     return `<div class="prompt-box"><span class="prompt-mark" aria-hidden="true">“</span><blockquote>${escapeHtml(slide.quote)}</blockquote></div><p class="takeaway">${escapeHtml(slide.takeaway)}</p>`;
   }
   if (slide.type === "reflection") {
-    return `<div class="reflection"><h2 class="reflection-question">${escapeHtml(slide.question)}</h2><div class="reflection-invite">${escapeHtml(slide.invite)}</div></div>`;
+    const example = slide.example
+      ? `<aside class="reflection-example" aria-label="Example message"><strong>MINISTRY EXAMPLE</strong><p>“${escapeHtml(slide.example)}”</p></aside>`
+      : "";
+    return `<div class="reflection"><h2 class="reflection-question">${escapeHtml(slide.question)}</h2><div class="reflection-panel"><div class="reflection-invite">${escapeHtml(slide.invite)}</div>${example}</div></div>`;
   }
   if (slide.type === "closing") {
     return `<div class="thank-you">
